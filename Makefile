@@ -1,11 +1,16 @@
-.PHONY:lint
-lint:
-	uv run ty check
+.PHONY:install-backend
+install-backend:
+	uv sync
 
-.PHONY:build-database
-build-database:
+.PHONY:lint-backend
+lint-backend:
+	uv run ty check
+	uv run pre-commit run --all-files
+
+.PHONY:_build-backend
+_build-backend:
 	./build_drinkbase.sh
 
-.PHONY:test-python
-test-python: build-database
+.PHONY:test-backend
+test-backend: _build-backend
 	uv run pytest --cov-report term-missing --cov=src test/ --exitfirst
